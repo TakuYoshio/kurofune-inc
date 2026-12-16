@@ -1074,12 +1074,18 @@ section.cta-padding {
   opacity: 1;
 }
 
+.nav-overlay {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
 .nav-overlay__content {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   width: 100%;
+  min-height: 100%;
+  padding: 72px 0 40px;
   text-align: center;
 }
 
@@ -1171,13 +1177,15 @@ section.cta-padding {
 
 .nav-overlay__sub {
   display: flex;
-  justify-content: center;
-  gap: 12px;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
   padding-bottom: 8px;
 }
 .nav-overlay__sub a {
-  display: inline-block;
-  padding: 6px 16px;
+  display: block;
+  min-width: 200px;
+  padding: 8px 24px;
   border: 1px solid rgba(255, 255, 255, 0.7);
   border-radius: 999px;
   color: #fff;
