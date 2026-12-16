@@ -48,6 +48,7 @@ $lp_open = !post_password_required();
     </div>
   <?php endif; ?>
 
+  <?php get_template_part('parts/cookie-banner'); ?>
   <?php wp_footer(); ?>
   <script>
     (function () {

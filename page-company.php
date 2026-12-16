@@ -3,7 +3,7 @@
     <section id="sub-fv">
       <div class="sub-fv-title">
         <h1 class="sub-fv-title-jp"><?php the_title(); ?></h1>
-        <h5 class="sub-fv-title-en">CONTACT</h5>
+        <h5 class="sub-fv-title-en">COMPANY</h5>
       </div>
       <div class="sub-fv-image">
         <img src="<?php echo get_theme_file_uri('images/company/company-img.webp'); ?>" alt="Sub page FKV">
@@ -31,13 +31,44 @@
                   <tr>
                     <th>所在地</th>
                     <td>
-                      （本社）愛知県名古屋市中区栄1-10-29 伏見FGビルディング8階<br> 
-                      （支店）静岡県浜松市中央区　ザザシティ浜松中央館B1階（FUSE）<br>
-                      （拠点）東京都千代田区 Spaces大手町<br>
-                      （拠点）愛媛県今治市 ライブタウン宝来803<br>
-                      （拠点）愛知県豊橋市 COCOLA AVENUE3F（CLUE）<br>
-                      （拠点）秋田県大館市<br>
-                      （IT開発拠点）フィリピンセブ市
+                      <ul class="office-list">
+                        <li>
+                          <span class="office-name">名古屋本社</span>
+                          <span class="office-address"><span class="office-zip">〒460-0008</span>愛知県名古屋市中区栄1丁目10-29 伏見FGビルディング8階</span>
+                        </li>
+                        <li>
+                          <span class="office-name">広島IT開発本部</span>
+                          <span class="office-address"><span class="office-zip">〒730-0011</span>広島県広島市中区基町12-8 宝ビル706号室</span>
+                        </li>
+                        <li>
+                          <span class="office-name">浜松支店</span>
+                          <span class="office-address"><span class="office-zip">〒430-0929</span>静岡県浜松市中央区鍛冶町100-1 ザザシティ浜松中央館B1F</span>
+                        </li>
+                        <li>
+                          <span class="office-name">東京拠点</span>
+                          <span class="office-address"><span class="office-zip">〒100-0004</span>東京都千代田区大手町1-6-1 大手町ビル1F</span>
+                        </li>
+                        <li>
+                          <span class="office-name">今治拠点</span>
+                          <span class="office-address"><span class="office-zip">〒794-0028</span>愛媛県今治市北宝来町1-5-32 ライブタウン宝来803</span>
+                        </li>
+                        <li>
+                          <span class="office-name">大館拠点</span>
+                          <span class="office-address"><span class="office-zip">〒017-0031</span>秋田県大館市上代野上代野3-1</span>
+                        </li>
+                        <li>
+                          <span class="office-name">長崎拠点</span>
+                          <span class="office-address"><span class="office-zip">〒850-0832</span>長崎県長崎市油屋町1-1 ダイアゴナルラン</span>
+                        </li>
+                        <li>
+                          <span class="office-name">福井拠点</span>
+                          <span class="office-address"><span class="office-zip">〒910-0006</span>福井県福井市中央1-3-5 FUKUMACHI BLOCK 6F</span>
+                        </li>
+                        <li>
+                          <span class="office-name">セブ拠点</span>
+                          <span class="office-address">Base Line Center, Juana Osmena St, Cebu City, Cebu, Philippines</span>
+                        </li>
+                      </ul>
                     </td>
                   </tr>
                   <tr>

@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <?php get_template_part('parts/consent-default'); ?>
   <?php get_template_part('parts/gtm-head'); ?>
   <?php /*?>ウェルカム画面はブラウザを開いている間は初回のみ表示（描画前に判定してちらつきを防ぐ）<?php */?>
   <script>
@@ -14,6 +15,7 @@
   </script>
   <link rel="stylesheet" href="<?php echo get_theme_file_uri('css/destyle.css'); ?>">
   <link rel="stylesheet" href="<?php echo get_theme_file_uri('css/common.css'); ?>">
+  <link rel="stylesheet" href="<?php echo get_theme_file_uri('css/cookie-banner.css'); ?>">
   <?php /*?>トップページの場合<?php */?>
   <?php if ( is_home() || is_front_page() ) : ?>
     <link rel="stylesheet" href="<?php echo get_theme_file_uri('css/top.css'); ?>">
@@ -47,32 +49,6 @@
         <a href="/" class="logo">
           <img src="<?php echo get_theme_file_uri('images/Logo-white.svg'); ?>" alt="KUROFUNE Logo">
         </a>
-        <nav class="header-nav">
-          <ul>
-            <li class="menu-item"><a href="<?php echo esc_url(home_url('/company/')); ?>">COMPANY</a></li>
-            <li class="menu-item"><a href="<?php echo esc_url(home_url('/news/')); ?>">NEWS</a></li>
-            <li class="menu-item"><a href="https://www.wantedly.com/companies/kurofune-inc" target="_blank">RECRUIT</a></li>
-            <li class="menu-item"><a href="<?php echo esc_url(home_url('/contact/')); ?>">CONTACT</a></li>
-          </ul>
-        </nav>
-        <div class="hamburger-menu">
-          <button class="hamburger-overlay" aria-label="メニュー" aria-controls="overlay-menu" aria-expanded="false">
-            <span class="hamburger-overlay__line"></span>
-            <span class="hamburger-overlay__line"></span>
-            <span class="hamburger-overlay__line"></span>
-          </button>
-
-          <nav id="overlay-menu" class="nav-overlay" aria-hidden="true">
-            <div class="nav-overlay__content">
-              <ul class="nav-overlay__list">
-                <li class="nav-overlay__item"><a href="/" class="nav-overlay__link">HOME</a></li>
-                <li class="nav-overlay__item"><a href="<?php echo esc_url(home_url('/company/')); ?>" class="nav-overlay__link">COMPANY</a></li>
-                <li class="nav-overlay__item"><a href="<?php echo esc_url(home_url('/news/')); ?>" class="nav-overlay__link">NEWS</a></li>
-                <li class="nav-overlay__item"><a href="https://www.wantedly.com/companies/kurofune-inc" class="nav-overlay__link">RECRUIT</a></li>
-                <li class="nav-overlay__item"><a href="<?php echo esc_url(home_url('/contact/')); ?>" class="nav-overlay__link">CONTACT</a></li>
-              </ul>
-            </div>
-          </nav>
-        </div>
+        <?php get_template_part('parts/header-nav', null, array('sub_page' => false)); ?>
       </div>
     </header>

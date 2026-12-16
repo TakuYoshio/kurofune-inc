@@ -462,7 +462,7 @@ section {
     }
   }
   .header-nav {
-    @include max(md) {
+    @include max(lg) {
       display: none;
     }
     &.sub-page {
@@ -470,9 +470,94 @@ section {
         color: $main-color;
       }
     }
-    ul {
+    > ul {
       display: flex;
+      align-items: center;
       gap: 32px;
+      @include max(xl) {
+        gap: 24px;
+      }
+    }
+    // 日本語（大）＋英語（小）の2段表記
+    .menu-link {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding: 8px 0;
+      color: inherit;
+      font: inherit;
+      letter-spacing: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+      transition: opacity .2s;
+      &:hover {
+        opacity: 0.7;
+      }
+    }
+    .menu-jp {
+      font-family: "Noto Sans JP", sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+    }
+    .menu-en {
+      font-family: "Roboto", sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      opacity: 0.8;
+    }
+    // 業界特化型現地育成プログラム（業種別LPのプルダウン）
+    .has-dropdown {
+      position: relative;
+      .dropdown-toggle .menu-en::after {
+        content: "";
+        display: inline-block;
+        width: 6px;
+        height: 6px;
+        margin-left: 6px;
+        border-right: 1.5px solid currentColor;
+        border-bottom: 1.5px solid currentColor;
+        transform: translateY(-3px) rotate(45deg);
+      }
+      .dropdown {
+        position: absolute;
+        top: 100%;
+        left: 50%;
+        min-width: 200px;
+        padding: 8px 0;
+        background-color: $color-white;
+        border-radius: 8px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+        opacity: 0;
+        visibility: hidden;
+        transform: translate(-50%, 8px);
+        transition: opacity .2s, transform .2s, visibility .2s;
+        a {
+          display: block;
+          padding: 12px 20px;
+          color: $font-color-normal;
+          font-family: "Noto Sans JP", sans-serif;
+          font-size: 15px;
+          font-weight: 500;
+          letter-spacing: 0.05em;
+          white-space: nowrap;
+          transition: background-color .2s, color .2s;
+          &:hover,
+          &:focus-visible {
+            background-color: $background-color-sub;
+            color: $main-color;
+          }
+        }
+      }
+      &:hover .dropdown,
+      &.is-open .dropdown {
+        opacity: 1;
+        visibility: visible;
+        transform: translate(-50%, 0);
+      }
     }
   }
 }
@@ -752,7 +837,7 @@ section {
 /* overlay-styles.css */
 .hamburger-menu {
   display: none;
-  @include max(md) {
+  @include max(lg) {
     display: block;
   }
 }
@@ -848,6 +933,7 @@ section {
 .nav-overlay.active .nav-overlay__item:nth-child(3) { transition-delay: 0.3s; }
 .nav-overlay.active .nav-overlay__item:nth-child(4) { transition-delay: 0.4s; }
 .nav-overlay.active .nav-overlay__item:nth-child(5) { transition-delay: 0.5s; }
+.nav-overlay.active .nav-overlay__item:nth-child(6) { transition-delay: 0.6s; }
 
 .nav-overlay__link {
   display: inline-block;
@@ -868,6 +954,50 @@ section {
 
 .nav-overlay__link:hover {
   color: #4a90e2;
+}
+
+// 日本語＋英語の2段表記
+.nav-overlay__link {
+  .menu-jp {
+    display: block;
+    font-family: "Noto Sans JP", sans-serif;
+    font-weight: 700;
+  }
+  .menu-en {
+    display: block;
+    margin-top: 2px;
+    font-family: "Roboto", sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    opacity: 0.8;
+  }
+}
+
+// 業界特化型現地育成プログラム（見出し＋業種別LPのリンク）
+.nav-overlay__heading {
+  padding-bottom: 4px !important;
+  &:hover {
+    color: #fff;
+  }
+}
+.nav-overlay__sub {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  padding-bottom: 8px;
+  a {
+    display: inline-block;
+    padding: 6px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 999px;
+    color: #fff;
+    font-size: 14px;
+    transition: background-color .3s, color .3s;
+    &:hover {
+      background-color: #fff;
+      color: $main-color;
+    }
+  }
 }
 
 // ========== 共通 セクションタイトル ==========
@@ -1062,4 +1192,146 @@ section {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
+}
+
+// ========== SNSリンク（フッター） ==========
+.sns-links {
+  display: flex;
+  gap: 16px;
+  a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: $color-white;
+    color: $main-color;
+    transition: opacity .2s;
+    &:hover {
+      opacity: 0.7;
+    }
+  }
+  svg {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+  }
+}
+
+// ========== KUROFUNE WORK ダウンロードバナー ==========
+.app-banner {
+  padding: 64px 24px;
+  background-color: $background-color-sub;
+  @include max(sm) {
+    padding: 40px 16px;
+  }
+  &__inner {
+    display: flex;
+    align-items: center;
+    gap: 48px;
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 40px 56px;
+    background-color: $color-white;
+    border: 2px solid $main-color;
+    border-radius: 24px;
+    @include max(md) {
+      gap: 32px;
+      padding: 32px;
+    }
+    @include max(md-sm) {
+      flex-direction: column;
+      gap: 20px;
+      padding: 28px 20px;
+      text-align: center;
+    }
+  }
+  &__img {
+    flex-shrink: 0;
+    width: 120px;
+    @include max(md-sm) {
+      width: 96px;
+    }
+    img {
+      width: 100%;
+      height: auto;
+    }
+  }
+  &__body {
+    flex: 1;
+  }
+  &__label {
+    color: $sub-color;
+    font-family: "Roboto", sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+  }
+  &__title {
+    margin-top: 4px;
+    color: $main-color;
+    font-family: 'SourceHanSansJP', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    @include max(md) {
+      font-size: 24px;
+    }
+    @include max(sm) {
+      font-size: 20px;
+    }
+  }
+  &__text {
+    margin-top: 12px;
+    color: $font-color-normal;
+    font-size: $font-size-p03;
+    line-height: 1.8;
+    @include max(sm) {
+      font-size: $font-size-p03-sp;
+    }
+  }
+  &__stores {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+    @include max(md-sm) {
+      justify-content: center;
+    }
+  }
+  &__store {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 168px;
+    padding: 8px 18px;
+    background-color: #000;
+    color: $color-white;
+    border-radius: 10px;
+    transition: opacity .2s;
+    &:hover {
+      opacity: 0.8;
+    }
+    svg {
+      width: 24px;
+      height: 24px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+  }
+  &__store-text {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    line-height: 1.2;
+  }
+  &__store-small {
+    font-size: 10px;
+    letter-spacing: 0.02em;
+  }
+  &__store-name {
+    font-family: "Roboto", sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+  }
 }

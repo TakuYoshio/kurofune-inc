@@ -18,6 +18,7 @@ $lp_nav = array(
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <?php get_template_part('parts/consent-default'); ?>
   <?php get_template_part('parts/gtm-head'); ?>
   <title><?php echo esc_html($lp['meta']['title']); ?></title>
   <?php if ($lp_protected) : ?>
@@ -33,6 +34,7 @@ $lp_nav = array(
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="<?php echo esc_url(get_theme_file_uri('css/lp-care.css')); ?>?ver=<?php echo esc_attr(filemtime(get_theme_file_path('css/lp-care.css'))); ?>">
+  <link rel="stylesheet" href="<?php echo get_theme_file_uri('css/cookie-banner.css'); ?>">
   <link rel="preload" as="image" href="<?php echo esc_url(get_theme_file_uri($lp['fv']['image'])); ?>" fetchpriority="high">
   <link rel="icon" href="<?php echo get_theme_file_uri('images/favicon/favicon.ico'); ?>" sizes="32x32">
   <link rel="icon" href="<?php echo get_theme_file_uri('images/favicon/favicon.svg'); ?>" type="image/svg+xml">

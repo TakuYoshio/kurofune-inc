@@ -1,0 +1,80 @@
+@use "variable" as *;
+
+// ========== Cookie同意バナー（全ページ共通・LPでも読み込む） ==========
+.cookie-banner {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  z-index: 1100;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 20px 24px;
+  background-color: $color-white;
+  color: $font-color-normal;
+  border-radius: 12px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.18);
+  font-family: "Noto Sans JP", sans-serif;
+  font-size: 14px;
+  line-height: 1.7;
+  letter-spacing: 0.02em;
+  @include max(sm) {
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    padding: 16px;
+    font-size: 12px;
+  }
+  &[hidden] {
+    display: none;
+  }
+  &__inner {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    @include max(md) {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 12px;
+    }
+  }
+  &__text {
+    flex: 1;
+    margin: 0;
+    a {
+      color: $main-color;
+      text-decoration: underline;
+    }
+  }
+  &__buttons {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  &__btn {
+    min-width: 112px;
+    padding: 10px 16px;
+    border-radius: 999px;
+    border: 1px solid $main-color;
+    font-size: 14px;
+    font-weight: 700;
+    text-align: center;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: opacity .2s;
+    @include max(md) {
+      flex: 1;
+    }
+    &:hover {
+      opacity: 0.8;
+    }
+    &--reject {
+      background-color: $color-white;
+      color: $main-color;
+    }
+    &--accept {
+      background-color: $main-color;
+      color: $color-white;
+    }
+  }
+}

@@ -1,3 +1,7 @@
+    <?php /*?>KUROFUNE WORK のバナー（トップページは人材紹介セクションの後に表示しているので出さない）<?php */?>
+    <?php if ( !is_front_page() ) : ?>
+      <?php get_template_part('parts/app-banner'); ?>
+    <?php endif; ?>
     <div id="cta">
       <div class="cta-container">
         <div class="cta-buttons">
@@ -37,10 +41,11 @@
           <div class="address">
             <p class="p-03">
               〒460-0008<br>
-              愛知県名古屋市中区栄1-10-29<br>
+              愛知県名古屋市中区栄1丁目10-29<br>
               伏見FGビルディング8階
             </p>
           </div>
+          <?php get_template_part('parts/sns-links'); ?>
         </div>
         <div class="footer-menu">
           <div class="menu">
@@ -79,6 +84,7 @@
       </div>
     </footer>
   </div>
+  <?php get_template_part('parts/cookie-banner'); ?>
   <?php wp_footer(); ?>
   <script src="<?php echo get_theme_file_uri('js/main.js'); ?>"></script>
 </body>

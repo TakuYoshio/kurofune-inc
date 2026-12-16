@@ -42,3 +42,31 @@ window.addEventListener('load', function () {
     sessionStorage.setItem('kurofune_loading_shown', '1');
   } catch (e) {}
 });
+
+// ヘッダーのプルダウン（業界特化型現地育成プログラム）
+// PCはホバーでも開く（CSS）。タップ端末とキーボード用にクリックでも開閉する
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.header-nav .has-dropdown').forEach((item) => {
+    const toggle = item.querySelector('.dropdown-toggle');
+    if (!toggle) return;
+
+    const setOpen = (open) => {
+      item.classList.toggle('is-open', open);
+      toggle.setAttribute('aria-expanded', open);
+    };
+
+    toggle.addEventListener('click', () => {
+      setOpen(!item.classList.contains('is-open'));
+    });
+    document.addEventListener('click', (e) => {
+      if (!item.contains(e.target)) setOpen(false);
+    });
+    // キーボード操作でプルダウンの外にフォーカスが移ったら閉じる
+    item.addEventListener('focusout', (e) => {
+      if (!item.contains(e.relatedTarget)) setOpen(false);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') setOpen(false);
+    });
+  });
+});

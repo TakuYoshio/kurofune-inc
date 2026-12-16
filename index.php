@@ -74,10 +74,9 @@
                   </div>
                   <div class="rounte-image">
                     <div class="rounte-image-content">
-                      <img src="<?php echo get_theme_file_uri('images/kurofune-app-mockup.webp'); ?>" alt="KUROFUNE APP" loading="lazy">
+                      <img src="<?php echo get_theme_file_uri('images/kurofune-app-mockup.webp'); ?>" alt="KUROFUNE WORK アプリ" loading="lazy">
                       <p class="p-03 m-plus-1p-regular">
-                        「KUROFUNE」アプリ<br>
-                        「WABISABI-JAPAN」
+                        「KUROFUNE WORK」アプリ
                       </p>
                     </div>
                   </div>
@@ -145,6 +144,8 @@
           </div>
         </div>
       </section>
+      <!-- KUROFUNE WORK ダウンロードバナー -->
+      <?php get_template_part('parts/app-banner'); ?>
       <!-- CTA  -->
       <section id="cta-secondary" class="cta-padding">
         <div class="cta-content">
@@ -329,8 +330,8 @@
                   <div class="feature-item-child feature-item-contents">
                     <div class="feature-title">
                       <div>
-                        <img src="<?php echo get_theme_file_uri('images/feature05.svg'); ?>" alt="Feature03" loading="lazy">
-                        <h4>教育機能 <span class="preparing">（準備中）</span></h4>
+                        <img src="<?php echo get_theme_file_uri('images/feature05.svg'); ?>" alt="Feature05" loading="lazy">
+                        <h4>教育機能</h4>
                       </div>
                       <span class="line"></span>
                     </div>

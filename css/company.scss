@@ -79,3 +79,25 @@
     height: 100%;
   }
 }
+// ========== 所在地（拠点一覧） ==========
+.office-list {
+  display: grid;
+  gap: 12px;
+  li {
+    display: grid;
+    grid-template-columns: 8em 1fr;
+    gap: 16px;
+    line-height: 1.6;
+    @include max(md-sm) {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+  }
+  .office-name {
+    font-weight: 700;
+    color: $main-color;
+  }
+  .office-zip {
+    display: block;
+  }
+}
