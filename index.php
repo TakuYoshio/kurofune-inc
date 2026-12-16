@@ -74,7 +74,10 @@
                   </div>
                   <div class="rounte-image">
                     <div class="rounte-image-content">
-                      <img src="<?php echo get_theme_file_uri('images/kurofune-app-mockup.webp'); ?>" alt="KUROFUNE WORK アプリ" loading="lazy">
+                      <?php get_template_part('parts/iphone-mockup', null, array(
+                        'src' => 'images/app/kurofune-work-screen.webp',
+                        'alt' => 'KUROFUNE WORK アプリの画面',
+                      )); ?>
                       <p class="p-03 m-plus-1p-regular">
                         「KUROFUNE WORK」アプリ
                       </p>

@@ -247,11 +247,12 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 8px;
-            img {
-              width: 72px;
+            gap: 12px;
+            // KUROFUNE WORK アプリの画面（iPhoneの枠は common.scss の .iphone）
+            .iphone {
+              --w: 84px;
               @include max(sm) {
-                width: 64px;
+                --w: 72px;
               }
             }
             p {
