@@ -5,16 +5,13 @@
  * header.php（下層ページ）と header-top.php（トップページ）で共通。
  * $args['sub_page'] が true のとき、下層ページ用の配色（緑の文字）にする。
  *
- * 業種別LPを追加したときは、下の $programs に1行足す。
+ * 業種別LPを追加したときは、functions.php の kurofune_programs() に1行足す。
  */
 
 $sub_page = !empty($args['sub_page']);
 
 // 業界特化型現地育成プログラム（業種別LP）
-$programs = array(
-  array('label' => '造船業向け', 'url' => home_url('/lp/shipbuilding/')),
-  array('label' => '介護施設向け', 'url' => home_url('/lp/care/')),
-);
+$programs = kurofune_programs();
 
 // メニュー（日本語＋英語）
 $menu = array(

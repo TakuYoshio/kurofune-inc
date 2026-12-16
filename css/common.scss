@@ -609,10 +609,14 @@ section {
         right: 4%;
         @include max(md) {
           width: 80px;
+          // フッターメニューと重ならないよう右下へ
+          top: unset;
+          bottom: 4%;
         }
         @include max(sm) {
           width: 64px;
           top: 10%;
+          bottom: unset;
         }
       }
     }
@@ -651,28 +655,51 @@ section {
       @include max(md) {
         width: 100%;
       }
+      // 左：業界特化型現地育成プログラム（各LPを入れ子で縦並び）／右：その他のメニュー
       .menu {
-        ul {
-          display: flex;
-          flex-wrap: wrap;
-          @include max(md) {
-            flex-wrap: nowrap;
-            gap: 24px;
+        display: flex;
+        gap: 40px;
+        white-space: nowrap;
+        @include max(md) {
+          gap: 24px;
+        }
+        @include max(md-sm) {
+          flex-direction: column;
+          gap: 16px;
+        }
+        .menu-program {
+          padding: 8px;
+          .menu-program-title {
+            color: $color-white;
           }
+        }
+        .menu-program-list {
+          display: grid;
+          gap: 8px;
+          margin-top: 12px;
+          padding-left: 16px;
+          border-left: 1px solid rgba(255, 255, 255, 0.4);
+          a {
+            display: inline-block;
+            color: $color-white;
+            opacity: 0.85;
+            transition: opacity .2s;
+            &:hover {
+              opacity: 1;
+            }
+          }
+        }
+        .menu-main {
+          display: flex;
+          flex-direction: column;
           @include max(md-sm) {
             flex-direction: row;
+            flex-wrap: wrap;
             justify-content: space-between;
             gap: 2px;
           }
           .menu-item {
             padding: 8px;
-            width: 50%;
-            @include max(md) {
-              width: fit-content;
-            }
-            &:nth-child(even) {
-              margin-right: none;
-            }
           }
         }
       }

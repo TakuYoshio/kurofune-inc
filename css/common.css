@@ -728,12 +728,15 @@ section.cta-padding {
 @media (max-width: 768px) {
   #footer.footer-obj .footer-obj.ship {
     width: 80px;
+    top: unset;
+    bottom: 4%;
   }
 }
 @media (max-width: 460px) {
   #footer.footer-obj .footer-obj.ship {
     width: 64px;
     top: 10%;
+    bottom: unset;
   }
 }
 #footer .footer-container {
@@ -782,35 +785,58 @@ section.cta-padding {
     width: 100%;
   }
 }
-#footer .footer-container .footer-menu .menu ul {
+#footer .footer-container .footer-menu .menu {
   display: flex;
-  flex-wrap: wrap;
+  gap: 40px;
+  white-space: nowrap;
 }
 @media (max-width: 768px) {
-  #footer .footer-container .footer-menu .menu ul {
-    flex-wrap: nowrap;
+  #footer .footer-container .footer-menu .menu {
     gap: 24px;
   }
 }
 @media (max-width: 679px) {
-  #footer .footer-container .footer-menu .menu ul {
+  #footer .footer-container .footer-menu .menu {
+    flex-direction: column;
+    gap: 16px;
+  }
+}
+#footer .footer-container .footer-menu .menu .menu-program {
+  padding: 8px;
+}
+#footer .footer-container .footer-menu .menu .menu-program .menu-program-title {
+  color: #fff;
+}
+#footer .footer-container .footer-menu .menu .menu-program-list {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+  padding-left: 16px;
+  border-left: 1px solid rgba(255, 255, 255, 0.4);
+}
+#footer .footer-container .footer-menu .menu .menu-program-list a {
+  display: inline-block;
+  color: #fff;
+  opacity: 0.85;
+  transition: opacity 0.2s;
+}
+#footer .footer-container .footer-menu .menu .menu-program-list a:hover {
+  opacity: 1;
+}
+#footer .footer-container .footer-menu .menu .menu-main {
+  display: flex;
+  flex-direction: column;
+}
+@media (max-width: 679px) {
+  #footer .footer-container .footer-menu .menu .menu-main {
     flex-direction: row;
+    flex-wrap: wrap;
     justify-content: space-between;
     gap: 2px;
   }
 }
-#footer .footer-container .footer-menu .menu ul .menu-item {
+#footer .footer-container .footer-menu .menu .menu-main .menu-item {
   padding: 8px;
-  width: 50%;
-}
-@media (max-width: 768px) {
-  #footer .footer-container .footer-menu .menu ul .menu-item {
-    width: -moz-fit-content;
-    width: fit-content;
-  }
-}
-#footer .footer-container .footer-menu .menu ul .menu-item:nth-child(even) {
-  margin-right: none;
 }
 #footer .footer-legal {
   margin-top: 40px;

@@ -415,3 +415,16 @@ function kurofune_seo_title() {
   }
   return $page_title ? $page_title . '｜KUROFUNE株式会社' : KUROFUNE_SEO_TITLE;
 }
+
+/**
+ * 業界特化型現地育成プログラム（業種別LP）の一覧
+ *
+ * ヘッダー（PCのプルダウン・SPのメニュー）とフッターで共通。
+ * LPを追加したときは、ここに1行足す。
+ */
+function kurofune_programs() {
+  return array(
+    array('label' => '造船業向け', 'url' => home_url('/lp/shipbuilding/')),
+    array('label' => '介護施設向け', 'url' => home_url('/lp/care/')),
+  );
+}

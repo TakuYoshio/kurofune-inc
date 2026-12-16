@@ -47,7 +47,15 @@
         </div>
         <div class="footer-menu">
           <div class="menu">
-            <ul>
+            <div class="menu-program menu-item">
+              <p class="p-03 menu-program-title">業界特化型現地育成プログラム</p>
+              <ul class="menu-program-list">
+                <?php foreach (kurofune_programs() as $program) : ?>
+                  <li class="menu-item"><a href="<?php echo esc_url($program['url']); ?>"><p class="p-03"><?php echo esc_html($program['label']); ?></p></a></li>
+                <?php endforeach; ?>
+              </ul>
+            </div>
+            <ul class="menu-main">
               <li class="menu-item"><a href="<?php echo esc_url(home_url('/company/')); ?>">
                 <p class="p-03">
                   会社概要
