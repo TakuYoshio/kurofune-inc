@@ -81,6 +81,7 @@
                       <p class="p-03 m-plus-1p-regular">
                         「KUROFUNE WORK」アプリ
                       </p>
+                      <a class="rounte-app-link" href="#kurofune-work">アプリをダウンロード ↓</a>
                     </div>
                   </div>
                 </div>
@@ -147,8 +148,6 @@
           </div>
         </div>
       </section>
-      <!-- KUROFUNE WORK ダウンロードバナー -->
-      <?php get_template_part('parts/app-banner'); ?>
       <!-- CTA  -->
       <section id="cta-secondary" class="cta-padding">
         <div class="cta-content">

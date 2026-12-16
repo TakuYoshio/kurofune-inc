@@ -9,7 +9,7 @@
 $app_store   = 'https://apps.apple.com/jp/app/kurofun%D0%B5-work/id1637786692';
 $google_play = 'https://play.google.com/store/apps/details?id=com.eassist.kurofunenew&hl=ja';
 ?>
-<section class="app-banner" aria-labelledby="app-banner-title">
+<section class="app-banner" id="kurofune-work" aria-labelledby="app-banner-title">
   <div class="app-banner__inner">
     <div class="app-banner__device">
       <?php get_template_part('parts/iphone-mockup', null, array(

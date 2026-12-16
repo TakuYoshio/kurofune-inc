@@ -1,7 +1,5 @@
-    <?php /*?>KUROFUNE WORK のバナー（トップページは人材紹介セクションの後に表示しているので出さない）<?php */?>
-    <?php if ( !is_front_page() ) : ?>
-      <?php get_template_part('parts/app-banner'); ?>
-    <?php endif; ?>
+    <?php /*?>KUROFUNE WORK のバナー（全ページ共通・フッターCTAの上）<?php */?>
+    <?php get_template_part('parts/app-banner'); ?>
     <div id="cta">
       <div class="cta-container">
         <div class="cta-buttons">

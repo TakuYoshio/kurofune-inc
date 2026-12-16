@@ -1308,6 +1308,14 @@ section {
 .app-banner {
   position: relative;
   overflow: hidden;
+  // 国内ルートの「アプリをダウンロード」リンクで飛んだとき、固定ヘッダーに隠れないようにする
+  scroll-margin-top: 104px;
+  @include max(md) {
+    scroll-margin-top: 80px;
+  }
+  @include max(sm) {
+    scroll-margin-top: 56px;
+  }
   padding: 72px 24px;
   background: $green-gradient;
   color: $color-white;

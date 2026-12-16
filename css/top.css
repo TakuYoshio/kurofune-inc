@@ -301,6 +301,18 @@
   text-align: center;
   font-size: 10px;
 }
+#service .service-main-container .service-route-container .service-route .rounte-image .rounte-image-content .rounte-app-link {
+  margin-top: -4px;
+  color: #12A497;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: opacity 0.2s;
+}
+#service .service-main-container .service-route-container .service-route .rounte-image .rounte-image-content .rounte-app-link:hover {
+  opacity: 0.7;
+}
 #service .service-main-container .service-route-container .service-route .rounte-image .rounte-image-countries {
   display: grid;
   gap: 8px;

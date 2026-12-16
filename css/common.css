@@ -1537,6 +1537,19 @@ section.cta-padding {
 .app-banner {
   position: relative;
   overflow: hidden;
+  scroll-margin-top: 104px;
+}
+@media (max-width: 768px) {
+  .app-banner {
+    scroll-margin-top: 80px;
+  }
+}
+@media (max-width: 460px) {
+  .app-banner {
+    scroll-margin-top: 56px;
+  }
+}
+.app-banner {
   padding: 72px 24px;
   background: linear-gradient(to right, #62c0b4, #00a291);
   color: #fff;
