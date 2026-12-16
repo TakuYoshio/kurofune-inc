@@ -990,30 +990,30 @@ section {
 
 // 業界特化型現地育成プログラム（見出し＋業種別LPのリンク）
 .nav-overlay__heading {
-  padding-bottom: 12px !important;
+  padding-bottom: 8px !important;
   &:hover {
     color: #fff;
   }
 }
-// 業種別LPは縦並び（今後も増える想定）
+// 業種別LPは縦並び（今後も増える想定）。枠なしのテキストリンクで、見出しより控えめに
 .nav-overlay__sub {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: 4px;
   padding-bottom: 8px;
   a {
     display: block;
-    min-width: 200px;
-    padding: 8px 24px;
-    border: 1px solid rgba(255, 255, 255, 0.7);
-    border-radius: 999px;
+    padding: 6px 16px;
     color: #fff;
-    font-size: 14px;
-    transition: background-color .3s, color .3s;
+    font-family: "Noto Sans JP", sans-serif;
+    font-size: 15px;
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    opacity: 0.85;
+    transition: opacity .3s;
     &:hover {
-      background-color: #fff;
-      color: $main-color;
+      opacity: 0.6;
     }
   }
 }
