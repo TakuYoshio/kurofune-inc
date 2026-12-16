@@ -1440,96 +1440,239 @@ section.cta-padding {
   fill: currentColor;
 }
 
+.iphone {
+  --w: 220px;
+  position: relative;
+  width: var(--w);
+  aspect-ratio: 71.5/147.6;
+}
+.iphone .iphone__body {
+  position: absolute;
+  inset: 0;
+  padding: calc(var(--w) * 0.035);
+  border-radius: calc(var(--w) * 0.19);
+  background: linear-gradient(135deg, #8d8f92 0%, #e6e7e9 18%, #6f7174 40%, #c9cacc 62%, #5c5e61 82%, #b5b7ba 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35), 0 30px 60px -20px rgba(0, 0, 0, 0.45), 0 18px 36px -18px rgba(0, 0, 0, 0.35);
+}
+.iphone .iphone__body::before {
+  content: "";
+  position: absolute;
+  inset: calc(var(--w) * 0.012);
+  border-radius: calc(var(--w) * 0.178);
+  background: #0b0b0c;
+}
+.iphone .iphone__screen {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: calc(var(--w) * 0.155);
+  background: #fff;
+}
+.iphone .iphone__screen img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+  -o-object-position: top center;
+     object-position: top center;
+}
+.iphone .iphone__island {
+  position: absolute;
+  top: calc(var(--w) * 0.035);
+  left: 50%;
+  width: 31%;
+  height: calc(var(--w) * 0.09);
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: #000;
+}
+.iphone .iphone__island::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 12%;
+  width: calc(var(--w) * 0.04);
+  height: calc(var(--w) * 0.04);
+  transform: translateY(-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #3b4a6b 0%, #10141d 55%, #000 100%);
+}
+.iphone .iphone__glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.06) 28%, rgba(255, 255, 255, 0) 42%);
+}
+.iphone .iphone__btn {
+  position: absolute;
+  width: calc(var(--w) * 0.018);
+  border-radius: 2px;
+  background: linear-gradient(90deg, #5c5e61, #c9cacc);
+}
+.iphone .iphone__btn--action {
+  left: calc(var(--w) * -0.012);
+  top: 17%;
+  height: 4.5%;
+}
+.iphone .iphone__btn--vol-up {
+  left: calc(var(--w) * -0.012);
+  top: 25%;
+  height: 8%;
+}
+.iphone .iphone__btn--vol-down {
+  left: calc(var(--w) * -0.012);
+  top: 35%;
+  height: 8%;
+}
+.iphone .iphone__btn--power {
+  right: calc(var(--w) * -0.012);
+  top: 27%;
+  height: 12%;
+  background: linear-gradient(90deg, #c9cacc, #5c5e61);
+}
+
 .app-banner {
-  padding: 64px 24px;
-  background-color: #f0fffa;
+  position: relative;
+  overflow: hidden;
+  padding: 72px 24px;
+  background: linear-gradient(to right, #62c0b4, #00a291);
+  color: #fff;
+}
+@media (max-width: 768px) {
+  .app-banner {
+    padding: 56px 24px;
+  }
 }
 @media (max-width: 460px) {
   .app-banner {
-    padding: 40px 16px;
+    padding: 48px 16px;
   }
 }
+.app-banner::before, .app-banner::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  pointer-events: none;
+}
+.app-banner::before {
+  width: 520px;
+  height: 520px;
+  left: -160px;
+  top: -200px;
+}
+.app-banner::after {
+  width: 360px;
+  height: 360px;
+  right: -120px;
+  bottom: -200px;
+}
 .app-banner__inner {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
-  gap: 48px;
-  max-width: 880px;
+  gap: 56px;
+  max-width: 1080px;
   margin: 0 auto;
-  padding: 40px 56px;
-  background-color: #fff;
-  border: 2px solid #12A497;
-  border-radius: 24px;
 }
-@media (max-width: 768px) {
+@media (max-width: 1024px) {
   .app-banner__inner {
-    gap: 32px;
-    padding: 32px;
+    gap: 40px;
+    max-width: 760px;
   }
 }
 @media (max-width: 679px) {
   .app-banner__inner {
     flex-direction: column;
-    gap: 20px;
-    padding: 28px 20px;
+    gap: 32px;
     text-align: center;
   }
 }
-.app-banner__img {
+.app-banner__device {
   flex-shrink: 0;
-  width: 120px;
+  transform: rotate(-6deg);
 }
-@media (max-width: 679px) {
-  .app-banner__img {
-    width: 96px;
+.app-banner__device .iphone {
+  --w: 220px;
+}
+@media (max-width: 1024px) {
+  .app-banner__device .iphone {
+    --w: 190px;
   }
 }
-.app-banner__img img {
-  width: 100%;
-  height: auto;
+@media (max-width: 679px) {
+  .app-banner__device .iphone {
+    --w: 170px;
+  }
+}
+@media (max-width: 679px) {
+  .app-banner__device {
+    transform: none;
+  }
 }
 .app-banner__body {
   flex: 1;
+  min-width: 0;
 }
 .app-banner__label {
-  color: #c8161d;
   font-family: "Roboto", sans-serif;
   font-size: 13px;
   font-weight: 700;
-  letter-spacing: 0.15em;
+  letter-spacing: 0.2em;
+  opacity: 0.85;
 }
 .app-banner__title {
-  margin-top: 4px;
-  color: #12A497;
+  margin-top: 8px;
   font-family: "SourceHanSansJP", sans-serif;
-  font-size: 28px;
   font-weight: 800;
+  line-height: 1.3;
+}
+.app-banner__title-en {
+  display: block;
+  font-family: "Roboto", sans-serif;
+  font-size: 44px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
 }
 @media (max-width: 768px) {
-  .app-banner__title {
-    font-size: 24px;
+  .app-banner__title-en {
+    font-size: 36px;
   }
 }
 @media (max-width: 460px) {
-  .app-banner__title {
-    font-size: 20px;
+  .app-banner__title-en {
+    font-size: 30px;
+  }
+}
+.app-banner__title-jp {
+  display: block;
+  font-size: 22px;
+}
+@media (max-width: 460px) {
+  .app-banner__title-jp {
+    font-size: 18px;
   }
 }
 .app-banner__text {
-  margin-top: 12px;
-  color: #333;
+  margin-top: 16px;
   font-size: 16px;
-  line-height: 1.8;
+  line-height: 1.9;
 }
 @media (max-width: 460px) {
   .app-banner__text {
     font-size: 12px;
+    text-align: left;
   }
 }
 .app-banner__stores {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  margin-top: 24px;
+  margin-top: 28px;
 }
 @media (max-width: 679px) {
   .app-banner__stores {
@@ -1540,19 +1683,28 @@ section.cta-padding {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  min-width: 168px;
-  padding: 8px 18px;
+  min-width: 172px;
+  padding: 10px 20px;
   background-color: #000;
   color: #fff;
-  border-radius: 10px;
-  transition: opacity 0.2s;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.4);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+@media (max-width: 460px) {
+  .app-banner__store {
+    min-width: 0;
+    flex: 1;
+    padding: 10px 12px;
+  }
 }
 .app-banner__store:hover {
-  opacity: 0.8;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.45);
 }
 .app-banner__store svg {
-  width: 24px;
-  height: 24px;
+  width: 26px;
+  height: 26px;
   fill: currentColor;
   flex-shrink: 0;
 }
@@ -1568,8 +1720,54 @@ section.cta-padding {
 }
 .app-banner__store-name {
   font-family: "Roboto", sans-serif;
-  font-size: 18px;
+  font-size: 19px;
   font-weight: 600;
+  white-space: nowrap;
+}
+@media (max-width: 460px) {
+  .app-banner__store-name {
+    font-size: 16px;
+  }
+}
+.app-banner__qr {
+  flex-shrink: 0;
+  padding: 24px;
+  background-color: #fff;
+  color: #333;
+  border-radius: 20px;
+  box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.35);
+  text-align: center;
+}
+@media (max-width: 1024px) {
+  .app-banner__qr {
+    display: none;
+  }
+}
+.app-banner__qr-title {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.6;
+  color: #12A497;
+}
+.app-banner__qr-list {
+  display: flex;
+  gap: 16px;
+  margin-top: 14px;
+}
+.app-banner__qr-list figure {
+  margin: 0;
+}
+.app-banner__qr-list img {
+  display: block;
+  width: 96px;
+  height: 96px;
+}
+.app-banner__qr-list figcaption {
+  margin-top: 6px;
+  font-family: "Roboto", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
 }
 
 /*# sourceMappingURL=common.css.map */

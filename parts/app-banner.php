@@ -3,22 +3,29 @@
  * KUROFUNE WORK アプリのダウンロードバナー
  *
  * トップページ（人材紹介セクションの後）と、下層ページのフッターCTAの上に表示する。
- * ストアのURLを変えるときはここを直す。
+ * ストアのURLを変えるときはここと、QRコード画像（images/app/qr-*.svg）を作り直す。
+ * アプリの画面は images/app/kurofune-work-screen.webp を差し替える（iPhoneの枠はCSS）。
  */
 $app_store   = 'https://apps.apple.com/jp/app/kurofun%D0%B5-work/id1637786692';
 $google_play = 'https://play.google.com/store/apps/details?id=com.eassist.kurofunenew&hl=ja';
 ?>
 <section class="app-banner" aria-labelledby="app-banner-title">
   <div class="app-banner__inner">
-    <div class="app-banner__img">
-      <img src="<?php echo esc_url(get_theme_file_uri('images/kurofune-app-mockup.webp')); ?>" alt="KUROFUNE WORK アプリの画面" width="145" height="297" loading="lazy">
+    <div class="app-banner__device">
+      <?php get_template_part('parts/iphone-mockup', null, array(
+        'src' => 'images/app/kurofune-work-screen.webp',
+        'alt' => 'KUROFUNE WORK アプリの画面',
+      )); ?>
     </div>
     <div class="app-banner__body">
       <p class="app-banner__label">FOR JOB SEEKERS</p>
-      <h2 class="app-banner__title" id="app-banner-title">「KUROFUNE WORK」アプリ</h2>
+      <h2 class="app-banner__title" id="app-banner-title">
+        <span class="app-banner__title-en">KUROFUNE WORK</span>
+        <span class="app-banner__title-jp">外国人のための求人アプリ</span>
+      </h2>
       <p class="app-banner__text">
-        日本で働きたい外国人のための仕事探しアプリ。<br class="pc">
-        求人検索から生活に役立つ情報まで、スマートフォンひとつで。
+        9言語に対応し、求人票を自分の言語で読めます。<br class="pc">
+        日本で働きたい方は、ぜひダウンロードしてください。
       </p>
       <div class="app-banner__stores">
         <a class="app-banner__store" href="<?php echo esc_url($app_store); ?>" target="_blank" rel="noopener">
@@ -35,6 +42,19 @@ $google_play = 'https://play.google.com/store/apps/details?id=com.eassist.kurofu
             <span class="app-banner__store-name">Google Play</span>
           </span>
         </a>
+      </div>
+    </div>
+    <div class="app-banner__qr">
+      <p class="app-banner__qr-title">スマートフォンで読み取って<br>ダウンロード</p>
+      <div class="app-banner__qr-list">
+        <figure>
+          <img src="<?php echo esc_url(get_theme_file_uri('images/app/qr-app-store.svg')); ?>" alt="App Store のQRコード" width="96" height="96" loading="lazy">
+          <figcaption>iPhone</figcaption>
+        </figure>
+        <figure>
+          <img src="<?php echo esc_url(get_theme_file_uri('images/app/qr-google-play.svg')); ?>" alt="Google Play のQRコード" width="96" height="96" loading="lazy">
+          <figcaption>Android</figcaption>
+        </figure>
       </div>
     </div>
   </div>
