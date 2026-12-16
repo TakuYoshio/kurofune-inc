@@ -478,12 +478,9 @@ section {
         gap: 24px;
       }
     }
-    // 日本語（大）＋英語（小）の2段表記
     .menu-link {
       display: flex;
-      flex-direction: column;
       align-items: center;
-      gap: 2px;
       padding: 8px 0;
       color: inherit;
       font: inherit;
@@ -503,16 +500,10 @@ section {
       letter-spacing: 0.05em;
       white-space: nowrap;
     }
-    .menu-en {
-      font-family: "Roboto", sans-serif;
-      font-size: 11px;
-      letter-spacing: 0.15em;
-      opacity: 0.8;
-    }
     // 業界特化型現地育成プログラム（業種別LPのプルダウン）
     .has-dropdown {
       position: relative;
-      .dropdown-toggle .menu-en::after {
+      .dropdown-toggle .menu-jp::after {
         content: "";
         display: inline-block;
         width: 6px;
@@ -989,26 +980,17 @@ section {
   color: #4a90e2;
 }
 
-// 日本語＋英語の2段表記
 .nav-overlay__link {
   .menu-jp {
     display: block;
     font-family: "Noto Sans JP", sans-serif;
     font-weight: 700;
   }
-  .menu-en {
-    display: block;
-    margin-top: 2px;
-    font-family: "Roboto", sans-serif;
-    font-size: 11px;
-    letter-spacing: 0.15em;
-    opacity: 0.8;
-  }
 }
 
 // 業界特化型現地育成プログラム（見出し＋業種別LPのリンク）
 .nav-overlay__heading {
-  padding-bottom: 4px !important;
+  padding-bottom: 12px !important;
   &:hover {
     color: #fff;
   }

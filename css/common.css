@@ -589,9 +589,7 @@ section.cta-padding {
 }
 #header .header-nav .menu-link {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: 2px;
   padding: 8px 0;
   color: inherit;
   font: inherit;
@@ -611,16 +609,10 @@ section.cta-padding {
   letter-spacing: 0.05em;
   white-space: nowrap;
 }
-#header .header-nav .menu-en {
-  font-family: "Roboto", sans-serif;
-  font-size: 11px;
-  letter-spacing: 0.15em;
-  opacity: 0.8;
-}
 #header .header-nav .has-dropdown {
   position: relative;
 }
-#header .header-nav .has-dropdown .dropdown-toggle .menu-en::after {
+#header .header-nav .has-dropdown .dropdown-toggle .menu-jp::after {
   content: "";
   display: inline-block;
   width: 6px;
@@ -1185,17 +1177,9 @@ section.cta-padding {
   font-family: "Noto Sans JP", sans-serif;
   font-weight: 700;
 }
-.nav-overlay__link .menu-en {
-  display: block;
-  margin-top: 2px;
-  font-family: "Roboto", sans-serif;
-  font-size: 11px;
-  letter-spacing: 0.15em;
-  opacity: 0.8;
-}
 
 .nav-overlay__heading {
-  padding-bottom: 4px !important;
+  padding-bottom: 12px !important;
 }
 .nav-overlay__heading:hover {
   color: #fff;

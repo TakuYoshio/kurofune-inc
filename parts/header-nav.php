@@ -13,12 +13,12 @@ $sub_page = !empty($args['sub_page']);
 // 業界特化型現地育成プログラム（業種別LP）
 $programs = kurofune_programs();
 
-// メニュー（日本語＋英語）
+// メニュー
 $menu = array(
-  array('jp' => '会社概要', 'en' => 'COMPANY', 'url' => home_url('/company/')),
-  array('jp' => 'お知らせ', 'en' => 'NEWS', 'url' => home_url('/news/')),
-  array('jp' => '採用情報', 'en' => 'RECRUIT', 'url' => 'https://www.wantedly.com/companies/kurofune-inc', 'external' => true),
-  array('jp' => 'お問い合わせ', 'en' => 'CONTACT', 'url' => home_url('/contact/')),
+  array('jp' => '会社概要', 'url' => home_url('/company/')),
+  array('jp' => 'お知らせ', 'url' => home_url('/news/')),
+  array('jp' => '採用情報', 'url' => 'https://www.wantedly.com/companies/kurofune-inc', 'external' => true),
+  array('jp' => 'お問い合わせ', 'url' => home_url('/contact/')),
 );
 ?>
 <nav class="header-nav<?php echo $sub_page ? ' sub-page' : ''; ?>" aria-label="メインメニュー">
@@ -26,7 +26,6 @@ $menu = array(
     <li class="menu-item has-dropdown">
       <button type="button" class="menu-link dropdown-toggle" aria-expanded="false" aria-controls="header-program-menu">
         <span class="menu-jp">業界特化型現地育成プログラム</span>
-        <span class="menu-en">PROGRAM</span>
       </button>
       <ul class="dropdown" id="header-program-menu">
         <?php foreach ($programs as $program) : ?>
@@ -38,7 +37,6 @@ $menu = array(
       <li class="menu-item">
         <a class="menu-link" href="<?php echo esc_url($item['url']); ?>"<?php echo !empty($item['external']) ? ' target="_blank" rel="noopener"' : ''; ?>>
           <span class="menu-jp"><?php echo esc_html($item['jp']); ?></span>
-          <span class="menu-en"><?php echo esc_html($item['en']); ?></span>
         </a>
       </li>
     <?php endforeach; ?>
@@ -57,13 +55,11 @@ $menu = array(
         <li class="nav-overlay__item">
           <a href="<?php echo esc_url(home_url('/')); ?>" class="nav-overlay__link">
             <span class="menu-jp">ホーム</span>
-            <span class="menu-en">HOME</span>
           </a>
         </li>
         <li class="nav-overlay__item">
           <p class="nav-overlay__link nav-overlay__heading">
             <span class="menu-jp">業界特化型現地育成プログラム</span>
-            <span class="menu-en">PROGRAM</span>
           </p>
           <ul class="nav-overlay__sub">
             <?php foreach ($programs as $program) : ?>
@@ -75,7 +71,6 @@ $menu = array(
           <li class="nav-overlay__item">
             <a href="<?php echo esc_url($item['url']); ?>" class="nav-overlay__link"<?php echo !empty($item['external']) ? ' target="_blank" rel="noopener"' : ''; ?>>
               <span class="menu-jp"><?php echo esc_html($item['jp']); ?></span>
-              <span class="menu-en"><?php echo esc_html($item['en']); ?></span>
             </a>
           </li>
         <?php endforeach; ?>
