@@ -17,6 +17,8 @@ $google_play = 'https://play.google.com/store/apps/details?id=com.eassist.kurofu
         'alt' => 'KUROFUNE WORK アプリの画面',
       )); ?>
     </div>
+    <?php /*?>本文とQRコードは同じ高さにそろえる<?php */?>
+    <div class="app-banner__content">
     <div class="app-banner__body">
       <p class="app-banner__label">FOR JOB SEEKERS</p>
       <h2 class="app-banner__title" id="app-banner-title">
@@ -56,6 +58,7 @@ $google_play = 'https://play.google.com/store/apps/details?id=com.eassist.kurofu
           <figcaption>Android</figcaption>
         </figure>
       </div>
+    </div>
     </div>
   </div>
 </section>

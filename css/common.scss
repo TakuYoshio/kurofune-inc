@@ -1372,6 +1372,13 @@ section {
       transform: none;
     }
   }
+  &__content {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: stretch;
+    gap: 48px;
+  }
   &__body {
     flex: 1;
     min-width: 0;
@@ -1476,7 +1483,10 @@ section {
   // QRコード（PCのみ）
   &__qr {
     flex-shrink: 0;
-    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 32px 36px;
     background-color: $color-white;
     color: $font-color-normal;
     border-radius: 20px;
@@ -1494,8 +1504,9 @@ section {
   }
   &__qr-list {
     display: flex;
-    gap: 16px;
-    margin-top: 14px;
+    justify-content: center;
+    gap: 32px;
+    margin-top: 20px;
     figure {
       margin: 0;
     }
