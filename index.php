@@ -23,10 +23,10 @@
             </div>
           </div>
           <div class="mv-img pc">
-            <img src="<?php echo get_theme_file_uri('images/mv-img.webp'); ?>" alt="特定技能人材">
+            <img src="<?php echo get_theme_file_uri('images/mv-img-2026.webp'); ?>" alt="特定技能人材">
           </div>
           <div class="mv-img sp">
-            <img src="<?php echo get_theme_file_uri('images/fkv-img-sp.webp'); ?>" alt="特定技能人材">
+            <img src="<?php echo get_theme_file_uri('images/fkv-img-sp-2026.webp'); ?>" alt="特定技能人材">
           </div>
         </div>
         <div class="mv-obj01">
