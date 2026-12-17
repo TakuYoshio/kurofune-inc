@@ -81,7 +81,11 @@
                       <p class="p-03 m-plus-1p-regular">
                         「KUROFUNE WORK」アプリ
                       </p>
-                      <a class="rounte-app-link" href="#kurofune-work">アプリをダウンロード ↓</a>
+                      <a class="rounte-app-link" href="#kurofune-work">
+                        <svg class="rounte-app-link__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3" stroke="currentColor" stroke-width="2"/><path d="M10.5 18.5h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                        <span>アプリを<br class="sp">ダウンロード</span>
+                        <svg class="rounte-app-link__arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2.5v10M3.5 8.5 8 13l4.5-4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      </a>
                     </div>
                   </div>
                 </div>
