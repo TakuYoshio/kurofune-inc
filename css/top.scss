@@ -881,3 +881,166 @@
     margin: 0 auto;
    }
 }
+
+// ========== Feature のモックアップ（ポイント拡大＋拡大表示ボタン） ==========
+// parts/feature-mock.php ／ js/feature-zoom.js
+.feature-mock {
+  position: relative;
+  button {
+    padding: 0;
+    border: none;
+    background: none;
+    font: inherit;
+    cursor: zoom-in;
+  }
+  &__device {
+    display: block;
+    width: 100%;
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+  }
+  // 見せたい部分を囲む点線
+  &__mark {
+    position: absolute;
+    border: 2px dashed $main-color;
+    border-radius: 10px;
+    background-color: rgba(18, 164, 151, 0.08);
+    pointer-events: none;
+  }
+  // その部分を拡大したカード
+  &__zoom {
+    position: absolute;
+    display: block;
+    overflow: hidden;
+    border: 3px solid $main-color !important;
+    border-radius: 16px;
+    background-color: $color-white !important;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+    transition: transform .2s, box-shadow .2s;
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.22);
+    }
+  }
+  // 「拡大して見る」ボタン（PCは右上、スマホは端末の下）
+  &__open {
+    position: absolute;
+    top: 4%;
+    right: 0;
+    display: inline-flex !important;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px 8px 12px !important;
+    border-radius: 100px;
+    background-color: $main-color !important;
+    box-shadow: 0 6px 16px rgba(18, 164, 151, 0.3);
+    color: $color-white;
+    font-size: 13px !important;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+    transition: background-color .2s, transform .2s;
+    svg {
+      width: 20px;
+      height: 20px;
+    }
+    &:hover {
+      background-color: darken($main-color, 6%) !important;
+      transform: translateY(-1px);
+    }
+    // 位置の%がずれないよう、ボタンは絶対配置のまま端末の下に出す
+    @include max(sm) {
+      top: calc(100% + 32px);
+      right: auto;
+      left: 50%;
+      transform: translateX(-50%);
+      &:hover {
+        transform: translate(-50%, -1px);
+      }
+    }
+  }
+  @include max(sm) {
+    margin-bottom: 76px;
+  }
+}
+
+// 拡大表示のポップアップ
+.feature-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background-color: rgba(0, 0, 0, 0.78);
+  opacity: 0;
+  transition: opacity .25s;
+  cursor: zoom-out;
+  &[hidden] {
+    display: none;
+  }
+  &.is-open {
+    opacity: 1;
+  }
+  &__inner {
+    position: relative;
+  }
+  &__body {
+    cursor: default;
+    // スマホ画面：国内ルートと同じ iPhone の枠を、画面の高さに合わせて大きく表示
+    .iphone {
+      --w: min(calc(82vh * 71.5 / 147.6), 86vw);
+    }
+  }
+  // PCの管理画面
+  &__laptop {
+    width: min(1100px, 92vw);
+    padding: 12px;
+    border-radius: 16px;
+    background-color: #1f1f1f;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 6px;
+      background-color: $color-white;
+    }
+  }
+  &__close {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1;
+    width: 48px;
+    height: 48px;
+    border: none;
+    border-radius: 50%;
+    background-color: $color-white;
+    color: #222;
+    font-size: 28px;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    @include max(sm) {
+      top: 12px;
+      right: 12px;
+      width: 44px;
+      height: 44px;
+    }
+  }
+}
+// ポップアップを開いている間は背景をスクロールさせない
+html.is-feature-lightbox-open {
+  overflow: hidden;
+}

@@ -93,5 +93,8 @@
   <?php get_template_part('parts/cookie-banner'); ?>
   <?php wp_footer(); ?>
   <script src="<?php echo get_theme_file_uri('js/main.js'); ?>"></script>
+  <?php if (is_front_page()) : ?>
+    <script src="<?php echo get_theme_file_uri('js/feature-zoom.js'); ?>?ver=<?php echo esc_attr(filemtime(get_theme_file_path('js/feature-zoom.js'))); ?>"></script>
+  <?php endif; ?>
 </body>
 </html>

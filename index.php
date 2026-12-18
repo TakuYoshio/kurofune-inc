@@ -212,7 +212,14 @@
                 <li class="feature-item">
                   <div class="feature-item-child feature-item-img">
                     <div class="img">
-                      <img src="<?php echo get_theme_file_uri('images/feature-chat.webp'); ?>" alt="Chat Support" loading="lazy">
+                      <?php get_template_part('parts/feature-mock', null, array(
+                        'key'  => 'chat',
+                        'type' => 'phone',
+                        'img'  => 'images/feature-chat.webp',
+                        'alt'  => 'チャット機能',
+                        'mark' => array(33, 26, 36, 29),
+                        'zoom' => array(50, 40, 50),
+                      )); ?>
                     </div>
                   </div>
                   <div class="feature-item-child feature-item-contents">
@@ -242,7 +249,14 @@
                 <li class="feature-item">
                   <div class="feature-item-child feature-item-img">
                     <div class="img">
-                      <img src="<?php echo get_theme_file_uri('images/feature-buddy.webp'); ?>" alt="同行依頼機能" loading="lazy">
+                      <?php get_template_part('parts/feature-mock', null, array(
+                        'key'  => 'buddy',
+                        'type' => 'phone',
+                        'img'  => 'images/feature-buddy.webp',
+                        'alt'  => '同行依頼機能',
+                        'mark' => array(33, 34, 36, 25),
+                        'zoom' => array(50, 52, 50),
+                      )); ?>
                     </div>
                   </div>
                   <div class="feature-item-child feature-item-contents">
@@ -272,7 +286,14 @@
                 <li class="feature-item">
                   <div class="feature-item-child feature-item-img feature-item-img-pc">
                     <div class="img">
-                      <img src="<?php echo get_theme_file_uri('images/feature-dashboard.webp'); ?>" alt="支援履歴の見える化" loading="lazy">
+                      <?php get_template_part('parts/feature-mock', null, array(
+                        'key'  => 'dashboard',
+                        'type' => 'laptop',
+                        'img'  => 'images/feature-dashboard.webp',
+                        'alt'  => '支援履歴の見える化',
+                        'mark' => array(25, 46, 63, 19),
+                        'zoom' => array(28, 70, 72),
+                      )); ?>
                     </div>
                   </div>
                   <div class="feature-item-child feature-item-contents">
@@ -300,7 +321,14 @@
                 <li class="feature-item">
                   <div class="feature-item-child feature-item-img feature-item-img-pc">
                     <div class="img">
-                      <img src="<?php echo get_theme_file_uri('images/feature-document.webp'); ?>" alt="書類自動生成機能（準備中）" loading="lazy">
+                      <?php get_template_part('parts/feature-mock', null, array(
+                        'key'  => 'document',
+                        'type' => 'laptop',
+                        'img'  => 'images/feature-document.webp',
+                        'alt'  => '書類自動生成機能（準備中）',
+                        'mark' => array(25, 31, 63, 20),
+                        'zoom' => array(28, 58, 72),
+                      )); ?>
                     </div>
                   </div>
                   <div class="feature-item-child feature-item-contents">
@@ -330,7 +358,14 @@
                 <li class="feature-item">
                   <div class="feature-item-child feature-item-img">
                     <div class="img">
-                      <img src="<?php echo get_theme_file_uri('images/feature-learning.webp'); ?>" alt="教育機能" loading="lazy">
+                      <?php get_template_part('parts/feature-mock', null, array(
+                        'key'  => 'learning',
+                        'type' => 'phone',
+                        'img'  => 'images/feature-learning.webp',
+                        'alt'  => '教育機能',
+                        'mark' => array(33, 69, 38, 13),
+                        'zoom' => array(44, 54, 56),
+                      )); ?>
                     </div>
                   </div>
                   <div class="feature-item-child feature-item-contents">
@@ -764,6 +799,16 @@
           </div>
         </div>
       </section>
+      <?php /*?>Featureの画面を拡大表示するポップアップ（js/feature-zoom.js）<?php */?>
+      <div id="feature-lightbox" class="feature-lightbox" role="dialog" aria-modal="true" aria-label="画面の拡大表示" hidden>
+        <div class="feature-lightbox__inner">
+          <button type="button" class="feature-lightbox__close" aria-label="閉じる"><span aria-hidden="true">×</span></button>
+          <div class="feature-lightbox__body"></div>
+        </div>
+      </div>
+      <template id="feature-lightbox-phone">
+        <?php get_template_part('parts/iphone-mockup', null, array('src' => 'images/feature/screen-chat.webp', 'alt' => '')); ?>
+      </template>
     </main>
 
 <?php get_footer(); ?>
