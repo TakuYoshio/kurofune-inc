@@ -405,6 +405,17 @@
     }
   }
   .feature-list {
+    .feature-note {
+      margin-top: 32px;
+      color: #666;
+      font-size: 13px;
+      text-align: right;
+      @include max(sm) {
+        margin-top: 24px;
+        font-size: 12px;
+        text-align: left;
+      }
+    }
     ul {
       display: grid;
       gap: 32px;
@@ -999,8 +1010,14 @@
     cursor: default;
     // スマホ画面：国内ルートと同じ iPhone の枠を、画面の高さに合わせて大きく表示
     .iphone {
-      --w: min(calc(82vh * 71.5 / 147.6), 86vw);
+      --w: min(calc(78vh * 71.5 / 147.6), 86vw);
     }
+  }
+  &__note {
+    margin-top: 14px;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 12px;
+    text-align: center;
   }
   // PCの管理画面
   &__laptop {

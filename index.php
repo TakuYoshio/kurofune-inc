@@ -387,6 +387,7 @@
                   </div>
                 </li>
               </ul>
+              <p class="feature-note">※アプリの画面は、ユーザーが設定した言語で表示されます。</p>
             </div>
             <div class="price">
               <div class="sec-title-container simple">
@@ -804,6 +805,7 @@
         <div class="feature-lightbox__inner">
           <button type="button" class="feature-lightbox__close" aria-label="閉じる"><span aria-hidden="true">×</span></button>
           <div class="feature-lightbox__body"></div>
+          <p class="feature-lightbox__note">※アプリの画面は、ユーザーが設定した言語で表示されます。</p>
         </div>
       </div>
       <template id="feature-lightbox-phone">

@@ -460,6 +460,19 @@
     width: 100%;
   }
 }
+#feature .feature-list .feature-note {
+  margin-top: 32px;
+  color: #666;
+  font-size: 13px;
+  text-align: right;
+}
+@media (max-width: 460px) {
+  #feature .feature-list .feature-note {
+    margin-top: 24px;
+    font-size: 12px;
+    text-align: left;
+  }
+}
 #feature .feature-list ul {
   display: grid;
   gap: 32px;
@@ -1009,7 +1022,13 @@
   cursor: default;
 }
 .feature-lightbox__body .iphone {
-  --w: min(calc(82vh * 71.5 / 147.6), 86vw);
+  --w: min(calc(78vh * 71.5 / 147.6), 86vw);
+}
+.feature-lightbox__note {
+  margin-top: 14px;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 12px;
+  text-align: center;
 }
 .feature-lightbox__laptop {
   width: min(1100px, 92vw);
