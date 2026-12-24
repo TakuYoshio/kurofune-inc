@@ -876,13 +876,13 @@ body.lp-care .solution__title em {
 }
 body.lp-care .strengths {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 36px;
   margin-top: 48px;
 }
 body.lp-care .strength {
   position: relative;
-  display: flex;
-  flex-direction: column;
+  min-width: 0;
   border-radius: var(--r-lg);
   background: var(--white);
   color: var(--ink);
@@ -944,7 +944,7 @@ body.lp-care .strength p b {
     font-size: 38px;
   }
   body.lp-care .strengths {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 28px;
     margin-top: 64px;
   }

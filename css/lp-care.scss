@@ -222,8 +222,9 @@ body.lp-care{
   .solution .eyebrow{color:var(--o-300);}
   .solution__title{margin-top:10px;font-size:24px;font-weight:900;line-height:1.6;}
   .solution__title em{font-style:normal;color:var(--o-400);}
-  .strengths{display:grid;gap:36px;margin-top:48px;}
-  .strength{position:relative;display:flex;flex-direction:column;border-radius:var(--r-lg);background:var(--white);color:var(--ink);box-shadow:0 14px 34px rgba(0,0,0,.25);}
+  // 列幅を中身に合わせて広げない（iOS Safariで写真枠の幅が膨らみ、カードが画面からはみ出していた）
+  .strengths{display:grid;grid-template-columns:minmax(0,1fr);gap:36px;margin-top:48px;}
+  .strength{position:relative;min-width:0;border-radius:var(--r-lg);background:var(--white);color:var(--ink);box-shadow:0 14px 34px rgba(0,0,0,.25);}
   .strength__num{position:absolute;top:-15px;left:50%;transform:translateX(-50%);padding:5px 20px;border-radius:var(--pill);background:var(--grad);color:var(--white);font-family:var(--font-en);font-size:12px;font-weight:800;letter-spacing:.12em;white-space:nowrap;box-shadow:var(--shadow-o);z-index:2;}
   .strength__photo{margin:28px 20px 0;aspect-ratio:16/9;border-radius:var(--r-md);background:var(--o-100);}
   .strength__body{padding:18px 24px 28px;text-align:center;}
@@ -233,7 +234,7 @@ body.lp-care{
   .strength p b{color:var(--o-600);}
   @media (min-width:1080px){
     .solution__title{font-size:38px;}
-    .strengths{grid-template-columns:repeat(3,1fr);gap:28px;margin-top:64px;}
+    .strengths{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:64px;}
     .solution__blob--a{width:420px;height:420px;left:-160px;top:80px;}
   }
 
