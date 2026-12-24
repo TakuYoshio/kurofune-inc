@@ -37,7 +37,7 @@ $open_attrs = sprintf(
 ?>
 <div class="feature-mock feature-mock--<?php echo esc_attr($type); ?>">
   <button type="button" class="feature-mock__device" <?php echo $open_attrs; ?> aria-label="<?php echo esc_attr($alt); ?>の画面を拡大して見る">
-    <img src="<?php echo esc_url(get_theme_file_uri($args['img'])); ?>" alt="<?php echo esc_attr($alt); ?>" loading="lazy">
+    <img src="<?php echo esc_url(get_theme_file_uri($args['img']) . '?ver=' . filemtime(get_theme_file_path($args['img']))); ?>" alt="<?php echo esc_attr($alt); ?>" loading="lazy">
   </button>
   <span class="feature-mock__mark" aria-hidden="true" style="left:<?php echo (float) $mark[0]; ?>%;top:<?php echo (float) $mark[1]; ?>%;width:<?php echo (float) $mark[2]; ?>%;height:<?php echo (float) $mark[3]; ?>%;"></span>
   <button type="button" class="feature-mock__zoom" <?php echo $open_attrs; ?> tabindex="-1" aria-hidden="true" style="left:<?php echo (float) $zoom[0]; ?>%;top:<?php echo (float) $zoom[1]; ?>%;width:<?php echo (float) $zoom[2]; ?>%;aspect-ratio:<?php echo (int) $zw; ?>/<?php echo (int) $zh; ?>;">

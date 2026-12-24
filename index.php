@@ -291,8 +291,8 @@
                         'type' => 'laptop',
                         'img'  => 'images/feature-dashboard.webp',
                         'alt'  => '支援履歴の見える化',
-                        'mark' => array(25, 46, 63, 19),
-                        'zoom' => array(28, 70, 72),
+                        'mark' => array(29.1, 40.8, 44.4, 12.7),
+                        'zoom' => array(28, 60, 72),
                       )); ?>
                     </div>
                   </div>
@@ -326,8 +326,8 @@
                         'type' => 'laptop',
                         'img'  => 'images/feature-document.webp',
                         'alt'  => '書類自動生成機能（準備中）',
-                        'mark' => array(25, 31, 63, 20),
-                        'zoom' => array(28, 58, 72),
+                        'mark' => array(28.7, 37.3, 57.3, 18.8),
+                        'zoom' => array(28, 59, 72),
                       )); ?>
                     </div>
                   </div>
