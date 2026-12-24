@@ -291,8 +291,8 @@
                         'type' => 'laptop',
                         'img'  => 'images/feature-dashboard.webp',
                         'alt'  => '支援履歴の見える化',
-                        'mark' => array(29.1, 40.8, 44.4, 12.7),
-                        'zoom' => array(28, 60, 72),
+                        'mark' => array(29.3, 28.1, 58.3, 14.1),
+                        'zoom' => array(28, 47, 72),
                       )); ?>
                     </div>
                   </div>
