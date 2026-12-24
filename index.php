@@ -217,8 +217,8 @@
                         'type' => 'phone',
                         'img'  => 'images/feature-chat.webp',
                         'alt'  => 'チャット機能',
-                        'mark' => array(33, 26, 36, 29),
-                        'zoom' => array(50, 40, 50),
+                        'mark' => array(35.3, 40.7, 31, 22.1),
+                        'zoom' => array(52, 56, 48),
                       )); ?>
                     </div>
                   </div>
@@ -254,8 +254,8 @@
                         'type' => 'phone',
                         'img'  => 'images/feature-buddy.webp',
                         'alt'  => '同行依頼機能',
-                        'mark' => array(33, 34, 36, 25),
-                        'zoom' => array(50, 52, 50),
+                        'mark' => array(34.7, 49.1, 32.2, 13),
+                        'zoom' => array(52, 65, 48),
                       )); ?>
                     </div>
                   </div>
@@ -363,8 +363,8 @@
                         'type' => 'phone',
                         'img'  => 'images/feature-learning.webp',
                         'alt'  => '教育機能',
-                        'mark' => array(33, 69, 38, 13),
-                        'zoom' => array(44, 54, 56),
+                        'mark' => array(34.2, 33.5, 33.1, 19.9),
+                        'zoom' => array(52, 56, 48),
                       )); ?>
                     </div>
                   </div>
